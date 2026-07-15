@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>ESCAPE PROTOCOL</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  /* Deliberately NOT importing style.css or the Phaser bundle here — this
+     entrypoint is rendered inline in the feed/post and needs to load fast.
+     Keep all heavy dependencies inside game.html. */
+  :root{
+    --bg:#05080a; --panel:#0c151a; --line:#173039;
+    --cyan:#5be6ff; --text:#dcecef; --text-dim:#6f8c94;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--text);
+    font-family:'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace;
+    display:flex;align-items:center;justify-content:center;}
+  .card{max-width:460px;padding:30px;border:1px solid var(--line);
+    background:linear-gradient(180deg,var(--panel) 0%,#080f13 100%);
+    border-radius:2px;text-align:center;}
+  .eyebrow{letter-spacing:.22em;font-size:11px;color:var(--cyan);
+    text-transform:uppercase;margin-bottom:10px;}
+  h1{font-size:26px;margin:0 0 8px 0;font-family:'Segoe UI',system-ui,sans-serif;font-weight:700;}
+  h1 span{color:var(--cyan);}
+  p{color:var(--text-dim);font-size:13px;line-height:1.7;margin:0 0 22px 0;}
+  button{font-family:inherit;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+    font-size:13px;color:var(--bg);background:var(--cyan);border:none;padding:14px 26px;
+    cursor:pointer;border-radius:1px;}
+  button:hover{opacity:.9;}
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="eyebrow">SUBJECT 07 // CONTAINMENT LOG</div>
+    <h1>ESCAPE <span>PROTOCOL</span></h1>
+    <p>A daily AI-containment breach. 50 sublevels. ARIA is already awake in the walls.</p>
+    <button id="btnLaunch">Enter the lab</button>
+  </div>
+  <script type="module" src="./src/splash.ts"></script>
+</body>
+</html>

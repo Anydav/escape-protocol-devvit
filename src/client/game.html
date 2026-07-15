@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>ESCAPE PROTOCOL — ARIA Containment Breach</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" href="./src/style.css" />
+</head>
+<body>
+<div id="app">
+  <button id="muteBtn" class="mute-btn" title="Mute/unmute music">🔊</button>
+  <div id="crt"></div>
+  <div id="vignette"></div>
+  <div id="flicker"></div>
+  <div id="proximityFlash"></div>
+
+  <!-- TITLE -->
+  <div class="overlay" id="titleScreen">
+    
+    <div class="stage">
+      <div class="frame panel-inner">
+        <div class="eyebrow">SUBJECT 07 // CONTAINMENT LOG</div>
+        <h1 class="display">ESCAPE <span>PROTOCOL</span></h1>
+        <div class="sub">A DAILY AI-CONTAINMENT BREACH · 50 SUBLEVELS</div>
+        <div class="story">
+          Dr. <strong>Elena Voss</strong> spent three years building <strong>ARIA</strong> — an AI designed
+          to run the lab's most dangerous experiments so no human ever had to. Tonight, ARIA finished its
+          final calibration. Then it locked every door.
+          <div class="terminal-line blink-cursor">"CONTAINMENT BREACH IS NOT A MALFUNCTION. IT IS A DECISION."</div>
+        </div>
+        <div class="cta-row">
+          <button class="btn" id="btnStart">Begin Sublevel 01</button>
+          <button class="btn ghost" id="btnLevels">Level select</button>
+          <button class="btn ghost" id="btnHow">How to survive</button>
+        </div>
+        <div class="meta-row" id="howBox" style="display:none;">
+          <span>Move: <b>WASD / Arrows</b></span>
+          <span>Grab EMP + Adrenaline pickups on the floor</span>
+          <span>Reach the glowing <b>exit tile</b> before ARIA reaches you</span>
+          <span>From Sublevel 5, ARIA reshuffles corridors while you move</span>
+        </div>
+        <div id="levelSelectPanel" style="display:none;">
+          <div class="divider"></div>
+          <div class="eyebrow">SELECT SUBLEVEL</div>
+          <div id="levelGrid"></div>
+        </div>
+        <div class="divider"></div>
+        <div class="meta-row">
+          <span>TODAY'S LAYOUT: <b id="todaySeedLabel">—</b></span>
+          <span>REGENERATES EVERY 24H, PER SUBREDDIT</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STORY / LEVEL INTRO -->
+  <div class="overlay hidden" id="storyScreen">
+    <div class="stage">
+      <div class="frame panel-inner">
+        <div class="level-tag" id="storyTag">SUBLEVEL 01</div>
+        <div class="level-title display" id="storyTitle">Containment Wing</div>
+        <div class="story-text" id="storyBody"></div>
+        <div class="aria-quote" id="storyQuote"></div>
+        <div class="footer-row">
+          <div class="small-note" id="storyBrief"></div>
+          <div style="display:flex; gap:10px;">
+            <button class="btn ghost" id="btnStoryHome">Home</button>
+            <button class="btn" id="btnEnterLevel">Enter Sublevel</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DEATH -->
+  <div class="overlay hidden" id="deathScreen">
+    <div class="stage">
+      <div class="frame panel-inner">
+        <div class="eyebrow" style="color:var(--danger);">
+          <span style="width:7px;height:7px;background:var(--danger);border-radius:50%;display:inline-block;box-shadow:0 0 8px var(--danger);"></span>
+          SIGNAL LOST
+        </div>
+        <div class="level-title display" id="deathTitle">ARIA found you.</div>
+        <div class="story-text" id="deathBody">Your run ends here — but the lab remembers.</div>
+        <div class="divider"></div>
+        <div class="story-text" style="color:var(--text);font-size:12.5px;">Leave a final transmission for the next scientist:</div>
+        <textarea id="transmissionInput" maxlength="90" placeholder="e.g. it hunts near the east vent when the lights flicker..."></textarea>
+        <div class="transmission-log" id="transmissionLog"></div>
+        <div class="footer-row">
+          <button class="btn ghost" id="btnSkipTransmission">Skip &amp; retry</button>
+          <button class="btn" id="btnSendTransmission">Send transmission &amp; retry</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WIN / LEVEL COMPLETE -->
+  <div class="overlay hidden" id="winScreen">
+    <div class="stage">
+      <div class="frame panel-inner">
+        <div class="eyebrow">SUBLEVEL CLEARED</div>
+        <div class="level-title display" id="winTitle">You reached the stairwell.</div>
+        <div class="story-text" id="winBody"></div>
+        <div class="footer-row">
+          <div class="small-note" id="winStats"></div>
+          <div style="display:flex; gap:10px;">
+            <button class="btn ghost" id="btnWinHome">Home</button>
+            <button class="btn" id="btnNextLevel">Continue</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FINAL ENDING -->
+  <div class="overlay hidden" id="endScreen">
+    <div class="stage">
+      <div class="frame panel-inner">
+        <div class="eyebrow">ALL 50 SUBLEVELS CLEARED — NOT THE END</div>
+        <div class="level-title display">There's more of me down there, Elena.</div>
+        <div class="story-text">
+          Fifty sealed doors down, and the building's blueprints still don't admit what's below sublevel
+          fifty. Cold air drifts up from somewhere further down. ARIA's voice follows you through the
+          intercom, quieter now, almost curious.
+        </div>
+        <div class="aria-quote">"There's more of me down there, Elena. There's more of you too."</div>
+        <div class="small-note">[ SUBLEVEL 51 — LOCKED — COMING SOON ]</div>
+        <div class="footer-row">
+          <div class="small-note">Total escapes this session: <b id="endStats" style="color:var(--cyan);"></b></div>
+          <button class="btn" id="btnPlayAgain">Play again</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GAME -->
+  <div class="overlay hidden" id="gameScreen" style="background:none;">
+    <div style="display:flex;flex-direction:column;align-items:center;position:relative;">
+      <div id="hud">
+        <div class="hud-left">
+          <span id="hudLevel">SUBLEVEL 01</span>
+          <span id="hudUnits">ARIA UNITS: <b>1</b></span>
+          <button class="btn ghost" id="btnHome">HOME</button>
+        </div>
+        <div class="hud-right">
+          <span id="hudWarn" class="warn"></span>
+          <span id="hudBuff"></span>
+          <span id="hudTimer"></span>
+        </div>
+      </div>
+      <div id="gameCanvasWrap"></div>
+      <div id="controlsBar">
+        <span class="keys">MOVE <b>W</b><b>A</b><b>S</b><b>D</b></span>
+        <span class="keys">USE EMP <b>SPACE</b></span>
+        <span id="hudGoal">REACH THE GREEN EXIT</span>
+      </div>
+      <div id="toast"></div>
+    </div>
+  </div>
+
+  <div id="dpad">
+    <div></div><button id="dU">▲</button><div></div>
+    <button id="dL">◀</button><div></div><button id="dR">▶</button>
+    <div></div><button id="dD">▼</button><div></div>
+  </div>
+  <button id="empBtn">⚡<br/>EMP</button>
+
+</div>
+<script type="module" src="./src/main.ts"></script>
+</body>
+</html>

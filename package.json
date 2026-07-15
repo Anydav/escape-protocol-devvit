@@ -1,0 +1,32 @@
+{
+  "name": "escape-protocol",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ESCAPE PROTOCOL — ARIA Containment Breach, ported to a native Reddit Devvit Web interactive post (Phaser 3 client + Hono/Redis server).",
+  "type": "module",
+  "scripts": {
+    "login": "devvit login",
+    "dev": "npm run build && devvit playtest",
+    "build": "npm run build:client && npm run build:server",
+    "build:client": "vite build --config src/client/vite.config.ts",
+    "build:server": "esbuild src/server/index.ts --bundle --platform=node --target=node20 --format=cjs --outfile=dist/server/index.cjs",
+    "check": "tsc --noEmit -p src/client/tsconfig.json && tsc --noEmit -p tsconfig.server.json",
+    "deploy": "npm run build && devvit upload"
+  },
+  "dependencies": {
+    "@devvit/web": "^0.12.0",
+    "@hono/node-server": "^1.13.7",
+    "hono": "^4.6.9",
+    "phaser": "^3.80.1"
+  },
+  "devDependencies": {
+    "@devvit/public-api": "^0.12.0",
+    "devvit": "^0.12.0",
+    "esbuild": "^0.23.0",
+    "typescript": "^5.5.4",
+    "vite": "^5.4.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
